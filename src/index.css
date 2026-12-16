@@ -1,0 +1,128 @@
+/* Tailwind and the site's colours + font */
+@import "tailwindcss";
+
+@theme {
+  --color-page: #0a0a0a;
+  --color-frame: #121315;
+  --color-panel: #101010;
+  --color-accent: #ff9500;
+  --color-muted: #8a8a8a;
+  --color-cardtext: #a8a8a8;
+  --color-soft: #dcdcdc;
+  --font-sans: "Barlow", sans-serif;
+}
+
+/* smooth scrolling when you click a menu link */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0a0a0a;
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+/* dark section background with faint dots and a soft orange glow at the top */
+.dotted-bg {
+  background-color: #0f0f0f;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 149, 0, 0.13),
+      rgba(15, 15, 15, 0) 60%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    28px 28px;
+}
+
+/* same dots, but the glow sits behind the orbit (right side) so no line shows at the section edges */
+.dotted-plain {
+  background-color: #0f0f0f;
+  background-image:
+    radial-gradient(
+      ellipse 45% 55% at 72% 50%,
+      rgba(255, 149, 0, 0.14),
+      rgba(15, 15, 15, 0) 70%
+    ),
+    radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    28px 28px;
+}
+
+/* card with a thin orange-to-white glowing border */
+.card-gradient {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #26252b, #151517) padding-box,
+    linear-gradient(
+        145deg,
+        rgba(255, 149, 0, 0.9),
+        rgba(255, 255, 255, 0.1) 45%,
+        rgba(255, 149, 0, 0.45)
+      )
+      border-box;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* photo melts into the background on all four sides */
+.photo-fade {
+  --fade-x: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  --fade-y: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 15%,
+    black 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: var(--fade-x), var(--fade-y);
+  mask-image: var(--fade-x), var(--fade-y);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+@media (min-width: 1024px) {
+  .photo-fade {
+    --fade-x: linear-gradient(
+      to right,
+      transparent 0%,
+      black 25%,
+      black 80%,
+      transparent 100%
+    );
+    --fade-y: linear-gradient(
+      to bottom,
+      transparent 0%,
+      black 18%,
+      black 80%,
+      transparent 100%
+    );
+  }
+}
+
+/* slim orange line down the left edge, carries the hero's orange strip down the page */
+.edge-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: #ff9500;
+}
+
+@media (min-width: 1024px) {
+  .edge-line::before {
+    width: 8px;
+  }
+}
